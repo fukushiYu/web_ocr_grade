@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-Hant"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>LexisAssist - 編輯與確認</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-fixed-variant": "#004395",
+                    "on-secondary-fixed": "#002113",
+                    "primary-fixed": "#d8e2ff",
+                    "on-secondary": "#ffffff",
+                    "inverse-primary": "#adc6ff",
+                    "on-secondary-fixed-variant": "#005236",
+                    "surface-variant": "#dce2f3",
+                    "on-primary-container": "#fefcff",
+                    "secondary-fixed-dim": "#4edea3",
+                    "on-primary-fixed": "#001a42",
+                    "on-background": "#151c27",
+                    "secondary-container": "#6cf8bb",
+                    "outline": "#727785",
+                    "on-tertiary-fixed": "#2a1700",
+                    "inverse-surface": "#2a313d",
+                    "surface-container-high": "#e2e8f8",
+                    "secondary": "#006c49",
+                    "inverse-on-surface": "#ebf1ff",
+                    "on-tertiary-fixed-variant": "#653e00",
+                    "surface-dim": "#d3daea",
+                    "surface-bright": "#f9f9ff",
+                    "primary-fixed-dim": "#adc6ff",
+                    "on-surface": "#151c27",
+                    "primary-container": "#2170e4",
+                    "error-container": "#ffdad6",
+                    "surface-container-low": "#f0f3ff",
+                    "surface-container": "#e7eefe",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed": "#6ffbbe",
+                    "on-secondary-container": "#00714d",
+                    "tertiary": "#825100",
+                    "on-tertiary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "tertiary-fixed": "#ffddb8",
+                    "primary": "#0058be",
+                    "error": "#ba1a1a",
+                    "surface-tint": "#005ac2",
+                    "tertiary-fixed-dim": "#ffb95f",
+                    "surface": "#f9f9ff",
+                    "on-primary": "#ffffff",
+                    "background": "#f9f9ff",
+                    "outline-variant": "#c2c6d6",
+                    "on-surface-variant": "#424754",
+                    "tertiary-container": "#a36700",
+                    "on-error": "#ffffff",
+                    "surface-container-highest": "#dce2f3",
+                    "on-tertiary-container": "#fffbff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "base": "4px",
+                    "md": "16px",
+                    "xs": "8px",
+                    "xl": "32px",
+                    "lg": "24px",
+                    "container-margin": "20px",
+                    "sm": "12px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "headline-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "label-sm": ["12px", {"lineHeight": "1.2", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; background-color: #f9f9ff; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .sidebar-active {
+            background-color: #2170e4;
+            color: #ffffff;
+        }
+        .editor-focus:focus-within {
+            border-color: #0058be;
+            box-shadow: 0 0 0 4px rgba(0, 88, 190, 0.05);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #c2c6d6;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-surface-container-low border-r border-outline-variant flex flex-col p-md gap-xs z-50">
+<div class="flex items-center gap-sm mb-xl px-xs">
+<div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined">menu_book</span>
+</div>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">LexisAssist</h1>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-wider font-bold">AI Writing Partner</p>
+</div>
+</div>
+<nav class="flex-1 space-y-xs">
+<a class="flex items-center gap-md px-md py-sm rounded-lg bg-primary-container text-on-primary-container font-bold transition-all duration-200" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all duration-200" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-md text-label-md">History</span>
+</a>
+<a class="flex items-center gap-md px-md py-sm rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<div class="mt-auto pt-md border-t border-outline-variant">
+<button class="w-full bg-primary text-on-primary py-sm rounded-lg font-label-md text-label-md active:scale-95 transition-transform flex items-center justify-center gap-xs">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                New Draft
+            </button>
+</div>
+</aside>
+<!-- TopNavBar -->
+<header class="sticky top-0 z-40 ml-64 flex justify-between items-center w-[calc(100%-16rem)] px-xl py-sm bg-surface shadow-sm">
+<div class="flex items-center gap-md flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-sm top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
+<input class="w-full pl-xl pr-md py-xs bg-surface-container-low border-none rounded-full text-body-md focus:ring-2 focus:ring-primary/20" placeholder="搜尋您的草稿..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-lg">
+<div class="flex items-center gap-md">
+<button class="p-xs text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1 right-1 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="p-xs text-on-surface-variant hover:bg-surface-container-low rounded-full transition-colors">
+<span class="material-symbols-outlined">help</span>
+</button>
+</div>
+<div class="h-8 w-[1px] bg-outline-variant"></div>
+<div class="flex items-center gap-md">
+<button class="px-md py-xs text-primary font-label-md text-label-md hover:bg-primary/5 rounded-lg transition-colors">Upgrade</button>
+<button class="px-lg py-xs bg-primary text-on-primary font-label-md text-label-md rounded-lg active:scale-95 transition-all shadow-md shadow-primary/20">New Draft</button>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-surface-container-high">
+<img class="w-full h-full object-cover" data-alt="A professional headshot of a young female educator with a warm smile, wearing a modern blue blazer, in a brightly lit studio setting with a clean, soft-gray background. The lighting is high-key and professional, embodying the Supportive Authority brand persona with a high-contrast and minimalist aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2Z1q06rzSTNik26E3DxnqN5NbL96DBoFT3E9zaEh0wGo_OXagYoRRDw5KuV7Wp-flv6VutkDOgjyeB1xC9wWpvzB7odArnxB8PctIbM2N6UjDZTqmz71OpdMyIWZwq0lyJhJ1mkLZEy_9ijiKMjP4mAXfjHbUdTQu7i1oTSucDVTiWILEHAbN2AOrTCMv08_HGHjywBFv1qi9-IHr1BsnFvMEvZKAsioRT5yLF90RBui2fzBAxG7zntKP0XSYxDIrCBuZJwIV9Ic"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-64 p-xl max-w-7xl mx-auto">
+<!-- Header Section -->
+<div class="mb-xl">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-xs">編輯與確認</h2>
+<p class="text-body-lg font-body-lg text-on-surface-variant">請查看下方辨識出的文字，並在評分前進行必要的修正。</p>
+</div>
+<div class="grid grid-cols-12 gap-xl">
+<!-- Left Column: Image Preview -->
+<div class="col-span-12 lg:col-span-4 space-y-lg">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-hidden shadow-sm">
+<div class="p-md border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
+<div class="flex items-center gap-xs">
+<span class="material-symbols-outlined text-primary">image</span>
+<span class="font-label-md text-label-md">原始影像</span>
+</div>
+<a class="text-primary font-label-sm text-label-sm hover:underline" href="#">查看全圖</a>
+</div>
+<div class="aspect-[3/4] relative group">
+<img class="w-full h-full object-cover" data-alt="A top-down, high-quality photograph of a handwritten academic essay on lined paper. The paper shows natural textures and a few ink smudges. The lighting is bright and even, simulating a well-lit desk environment. The overall aesthetic is clean, professional, and academic, fitting the linguistic precision theme." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjrdZfvdiorsvFHZjqjq6EoWbW9flRgf8GNEKiG7-ZzTUI0hPhPltW9UuQYHRV-XhZJWVWO8DmAuySzt_G5mF5JHL2j_gsvFfy6TyweT0wwuPc0HHcOySCupdr_xbRF3q4FboLI-zTOdb9z0XdSBit0tZR3O4zT_srEijXAmSP3y6GuYAuh_F9wZ0ZB83g0R3w2Sd25VM5b6AwN8wq0uATtFE7mCwxF0lwbrqvqQ1LHOlQRMpmcUg_lyakItjPuhBf-38saFGb7ls"/>
+<div class="absolute inset-0 bg-on-background/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<button class="bg-surface/90 backdrop-blur px-md py-xs rounded-full flex items-center gap-xs font-label-md text-label-md shadow-lg">
+<span class="material-symbols-outlined text-[18px]">zoom_in</span>
+                                點擊放大
+                            </button>
+</div>
+</div>
+<div class="p-md">
+<p class="font-label-md text-label-md text-on-surface truncate">Essay_Capture_01.jpg</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant mt-1">於今日 10:45 AM 拍攝</p>
+</div>
+</div>
+<div class="p-lg bg-primary-fixed text-on-primary-fixed rounded-xl flex gap-md items-start">
+<span class="material-symbols-outlined mt-1">info</span>
+<div>
+<p class="font-label-md text-label-md font-bold mb-1">小提示</p>
+<p class="font-label-sm text-label-sm leading-relaxed">手動修正上方的任何拼寫錯誤或辨識錯誤，這將有助於 AI 提供更精確的評分與建議。</p>
+</div>
+</div>
+</div>
+<!-- Right Column: OCR Editor -->
+<div class="col-span-12 lg:col-span-8">
+<div class="bg-surface-container-lowest rounded-xl border border-outline-variant shadow-sm flex flex-col h-full editor-focus transition-all duration-300">
+<div class="p-md border-b border-outline-variant flex justify-between items-center">
+<div class="flex items-center gap-sm">
+<div class="flex items-center gap-xs px-md py-xs bg-secondary-container text-on-secondary-container rounded-full">
+<span class="material-symbols-outlined text-[18px]">edit_note</span>
+<span class="font-label-sm text-label-sm">辨識文字內容</span>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">spellcheck</span>
+<span class="font-label-sm text-label-sm">已自動校正</span>
+</div>
+<div class="h-4 w-[1px] bg-outline-variant"></div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">342 字</span>
+</div>
+</div>
+<div class="relative flex-1 p-xl">
+<textarea class="w-full h-[500px] border-none p-0 focus:ring-0 bg-transparent font-body-lg text-body-lg leading-loose text-on-surface resize-none custom-scrollbar" id="ocr-editor" placeholder="在這裡開始輸入...">The importance of education can not be understated. In today's society, students face many challanges when it comes to balancing study and work. Many young people find it difficult to manage their time effectively, leading to stress and exhaustion. However, education remains the key to unlocking future opportunities and achieving professional success. It is essential for governments to invest more in schools and universities to ensure everyone has access to quality learning environments. Furthermore, teachers should be encouraged to use modern technology in their classrooms to engage students more effectively.</textarea>
+<!-- Floating Action Button inside editor area for desktop context -->
+<div class="absolute bottom-md right-md flex gap-sm">
+<button class="p-sm bg-surface-container-high hover:bg-surface-variant text-on-surface-variant rounded-full shadow-sm transition-all">
+<span class="material-symbols-outlined">undo</span>
+</button>
+<button class="p-sm bg-surface-container-high hover:bg-surface-variant text-on-surface-variant rounded-full shadow-sm transition-all">
+<span class="material-symbols-outlined">redo</span>
+</button>
+</div>
+</div>
+<div class="p-lg bg-surface-container-low border-t border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">sync</span>
+<span class="text-label-sm font-label-sm italic">所有更改已自動儲存於雲端</span>
+</div>
+<button class="group px-xl py-sm bg-primary text-on-primary rounded-lg font-label-md text-label-md flex items-center gap-md hover:shadow-lg hover:shadow-primary/30 transition-all active:scale-95 h-[56px] min-w-[200px]">
+<span>開始批改</span>
+<span class="material-symbols-outlined transition-transform group-hover:rotate-12">auto_fix_high</span>
+</button>
+</div>
+</div>
+<!-- Secondary Actions -->
+<div class="mt-lg flex justify-end gap-md">
+<button class="px-lg py-md border border-outline text-on-surface-variant font-label-md text-label-md rounded-lg hover:bg-surface-container-high transition-colors">
+                        重新上傳
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- Success Toast (Interaction Mockup) -->
+<div class="fixed bottom-xl left-1/2 -translate-x-1/2 bg-inverse-surface text-inverse-on-surface px-xl py-md rounded-full shadow-xl flex items-center gap-md transform translate-y-24 opacity-0 transition-all duration-500" id="toast">
+<span class="material-symbols-outlined text-secondary-fixed">check_circle</span>
+<span class="font-label-md text-label-md">文字已同步更新</span>
+</div>
+<script>
+        // Simple character counter and toast feedback
+        const editor = document.getElementById('ocr-editor');
+        const toast = document.getElementById('toast');
+        let saveTimeout;
+
+        editor.addEventListener('input', (e) => {
+            clearTimeout(saveTimeout);
+            saveTimeout = setTimeout(() => {
+                showToast();
+            }, 2000);
+        });
+
+        function showToast() {
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+                toast.classList.remove('translate-y-0', 'opacity-100');
+            }, 3000);
+        }
+
+        // Handle Active State for Nav Links
+        const navLinks = document.querySelectorAll('nav a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                navLinks.forEach(l => {
+                    l.classList.remove('bg-primary-container', 'text-on-primary-container', 'font-bold');
+                    l.classList.add('text-on-surface-variant', 'hover:bg-surface-container-high');
+                });
+                link.classList.add('bg-primary-container', 'text-on-primary-container', 'font-bold');
+                link.classList.remove('text-on-surface-variant', 'hover:bg-surface-container-high');
+            });
+        });
+    </script>
+</body></html>
